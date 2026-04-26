@@ -1,0 +1,192 @@
+/* Lobby Page Styles */
+
+.lobby {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-lg);
+    background-size: cover;
+    background-position: center;
+}
+
+.lobby-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-lg);
+    max-width: 600px;
+    width: 100%;
+}
+
+.lobby-header {
+    text-align: center;
+}
+
+.room-code-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xs);
+    margin-top: var(--spacing-md);
+    padding: var(--spacing-md) var(--spacing-xl);
+    background: var(--color-bg-glass);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.room-code-display:hover {
+    border-color: var(--color-gold);
+    box-shadow: var(--shadow-glow);
+}
+
+.room-code-label {
+    font-size: 0.75rem;
+    color: var(--color-text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.room-code-value {
+    font-family: var(--font-mono);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-gold);
+    letter-spacing: 4px;
+}
+
+.copy-hint {
+    font-size: 0.75rem;
+    color: var(--color-text-dim);
+}
+
+.players-panel {
+    width: 100%;
+}
+
+.players-panel h3 {
+    margin-bottom: var(--spacing-md);
+    color: var(--color-gold);
+}
+
+.players-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.player-card {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    transition: all 0.2s ease;
+}
+
+.player-card.is-me {
+    border-color: var(--color-gold);
+    background: rgba(255, 215, 0, 0.05);
+}
+
+.player-card.empty {
+    opacity: 0.3;
+}
+
+.player-avatar {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    background: var(--color-bg-glass);
+    border-radius: 50%;
+}
+
+.player-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.player-name {
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.host-badge {
+    font-size: 0.75rem;
+    color: var(--color-gold);
+}
+
+.you-badge {
+    font-size: 0.75rem;
+    color: var(--color-text-dim);
+}
+
+.ready-status {
+    font-size: 0.875rem;
+}
+
+.ready-status.ready {
+    color: var(--color-green);
+}
+
+.ready-status.not-ready {
+    color: var(--color-text-dim);
+}
+
+.btn-kick {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1px solid var(--color-red);
+    border-radius: 50%;
+    color: var(--color-red);
+    cursor: pointer;
+    font-size: 0.75rem;
+    transition: all 0.2s ease;
+}
+
+.btn-kick:hover {
+    background: var(--color-red);
+    color: white;
+}
+
+.lobby-actions {
+    display: flex;
+    gap: var(--spacing-md);
+    width: 100%;
+}
+
+.lobby-actions .btn {
+    flex: 1;
+}
+
+.lobby-info {
+    text-align: center;
+    color: var(--color-text-dim);
+    font-size: 0.875rem;
+}
+
+.toast-container {
+    position: fixed;
+    bottom: var(--spacing-lg);
+    right: var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    z-index: 1000;
+}

@@ -1,0 +1,440 @@
+/* ============================================
+   VINTAGE 1920s SLOT MACHINE STYLES
+   ============================================ */
+
+.slots-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.slots-modal.vintage-machine {
+    background: linear-gradient(145deg, #8B4513, #5D3A1A);
+    border: 8px solid #D4AF37;
+    border-radius: 20px;
+    padding: 0;
+    width: 380px;
+    box-shadow:
+        0 0 40px rgba(212, 175, 55, 0.4),
+        inset 0 2px 4px rgba(255, 255, 255, 0.2),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.4);
+    position: relative;
+    overflow: visible;
+}
+
+/* ============================================
+   MACHINE TOP - Ornate Header
+   ============================================ */
+
+.machine-top {
+    background: linear-gradient(180deg, #D4AF37, #B8860B);
+    padding: 15px 20px;
+    text-align: center;
+    border-radius: 12px 12px 0 0;
+    border-bottom: 3px solid #8B6914;
+}
+
+.machine-title {
+    font-family: 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: bold;
+    color: #2D1810;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.3);
+    letter-spacing: 4px;
+}
+
+.machine-subtitle {
+    font-family: 'Times New Roman', serif;
+    font-size: 12px;
+    color: #4A3520;
+    font-style: italic;
+    margin-top: 2px;
+}
+
+/* ============================================
+   MACHINE BODY - Reels Section
+   ============================================ */
+
+.machine-body {
+    padding: 20px;
+    background: linear-gradient(180deg, #6B3E26, #5D3A1A);
+}
+
+.reels-window {
+    background: #1a1a1a;
+    border: 6px solid #D4AF37;
+    border-radius: 10px;
+    padding: 15px;
+    position: relative;
+    box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.8);
+}
+
+.reels-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.reel {
+    width: 80px;
+    height: 100px;
+    background: linear-gradient(180deg, #f5f5dc, #e8e8c8);
+    border: 3px solid #8B6914;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.8),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.reel-symbol {
+    font-size: 48px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Symbol-specific colors */
+.symbol-seven .reel-symbol {
+    color: #DC143C;
+    font-family: 'Times New Roman', serif;
+    font-size: 60px;
+}
+
+.symbol-bar .reel-symbol {
+    color: #2D1810;
+    font-size: 24px;
+    font-family: 'Times New Roman', serif;
+    font-weight: 900;
+}
+
+.symbol-cherry .reel-symbol,
+.symbol-bell .reel-symbol,
+.symbol-lemon .reel-symbol,
+.symbol-star .reel-symbol {
+    filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.3));
+}
+
+/* Spinning animation */
+.reel.spinning {
+    animation: reelSpin 0.15s linear infinite;
+}
+
+.reel.spinning:nth-child(1) {
+    animation-duration: 0.12s;
+}
+
+.reel.spinning:nth-child(2) {
+    animation-duration: 0.14s;
+}
+
+.reel.spinning:nth-child(3) {
+    animation-duration: 0.16s;
+}
+
+@keyframes reelSpin {
+    0% {
+        transform: translateY(0);
+    }
+
+    25% {
+        transform: translateY(-5px);
+    }
+
+    50% {
+        transform: translateY(0);
+    }
+
+    75% {
+        transform: translateY(5px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* Vintage window frame overlay */
+.window-frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border: 3px solid transparent;
+    border-image: linear-gradient(45deg, #D4AF37, #FFD700, #D4AF37) 1;
+    pointer-events: none;
+    border-radius: 10px;
+}
+
+/* ============================================
+   RESULT DISPLAY
+   ============================================ */
+
+.result-display {
+    margin-top: 15px;
+    text-align: center;
+    padding: 10px;
+    border-radius: 8px;
+    animation: resultPop 0.3s ease-out;
+}
+
+.result-display.win {
+    background: linear-gradient(45deg, #FFD700, #FFA500);
+    color: #2D1810;
+}
+
+.result-display.lose {
+    background: rgba(100, 100, 100, 0.5);
+    color: #ccc;
+}
+
+.result-text {
+    font-size: 20px;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.payout-amount {
+    font-size: 28px;
+    font-weight: bold;
+    color: #2D1810;
+    margin-top: 5px;
+}
+
+@keyframes resultPop {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* ============================================
+   CONTROLS SECTION
+   ============================================ */
+
+.machine-controls {
+    padding: 20px;
+    background: linear-gradient(180deg, #5D3A1A, #4A2E15);
+    border-top: 3px solid #D4AF37;
+}
+
+.bet-section {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.bet-label {
+    display: block;
+    font-family: 'Times New Roman', serif;
+    font-size: 14px;
+    color: #D4AF37;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+
+.bet-slider {
+    width: 100%;
+    height: 8px;
+    appearance: none;
+    -webkit-appearance: none;
+    background: linear-gradient(90deg, #8B6914, #D4AF37);
+    border-radius: 4px;
+    outline: none;
+}
+
+.bet-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 24px;
+    height: 24px;
+    background: #D4AF37;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.bet-display {
+    font-size: 32px;
+    font-weight: bold;
+    color: #FFD700;
+    margin-top: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.button-row {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-vintage {
+    flex: 1;
+    padding: 15px 20px;
+    font-family: 'Times New Roman', serif;
+    font-size: 16px;
+    font-weight: bold;
+    border: 3px solid;
+    border-radius: 8px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.2s;
+}
+
+.btn-vintage:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-pull {
+    background: linear-gradient(180deg, #DC143C, #8B0000);
+    border-color: #FFD700;
+    color: #FFD700;
+}
+
+.btn-pull:hover:not(:disabled) {
+    background: linear-gradient(180deg, #FF1744, #DC143C);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(220, 20, 60, 0.4);
+}
+
+.btn-decline {
+    background: linear-gradient(180deg, #666, #444);
+    border-color: #888;
+    color: #ddd;
+}
+
+.btn-decline:hover {
+    background: linear-gradient(180deg, #777, #555);
+}
+
+.btn-close {
+    width: 100%;
+    background: linear-gradient(180deg, #D4AF37, #8B6914);
+    border-color: #FFD700;
+    color: #2D1810;
+}
+
+.btn-close:hover {
+    background: linear-gradient(180deg, #FFD700, #D4AF37);
+}
+
+.spinning-text {
+    text-align: center;
+    font-size: 24px;
+    color: #FFD700;
+    font-family: 'Times New Roman', serif;
+}
+
+.spinning-dots {
+    animation: dots 1s infinite;
+}
+
+@keyframes dots {
+
+    0%,
+    20% {
+        content: '.';
+    }
+
+    40% {
+        content: '..';
+    }
+
+    60%,
+    100% {
+        content: '...';
+    }
+}
+
+/* ============================================
+   DECORATIVE LEVER
+   ============================================ */
+
+.machine-lever {
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.lever-arm {
+    width: 12px;
+    height: 80px;
+    background: linear-gradient(90deg, #666, #444, #666);
+    border-radius: 6px;
+    position: relative;
+    transition: transform 0.3s;
+    transform-origin: bottom center;
+}
+
+.lever-arm.pulled {
+    transform: rotate(30deg);
+}
+
+.lever-ball {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 30px;
+    background: radial-gradient(circle at 30% 30%, #FF4444, #8B0000);
+    border-radius: 50%;
+    border: 2px solid #FFD700;
+    box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* ============================================
+   PAYOUT TABLE
+   ============================================ */
+
+.machine-info {
+    padding: 15px;
+    background: #2D1810;
+    border-radius: 0 0 12px 12px;
+}
+
+.payout-table {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 5px;
+    font-size: 11px;
+    color: #D4AF37;
+    font-family: 'Courier New', monospace;
+}
+
+.payout-row {
+    padding: 3px 8px;
+    background: rgba(212, 175, 55, 0.1);
+    border-radius: 3px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.payout-row .prob {
+    font-size: 9px;
+    color: #aaa;
+    margin-left: 5px;
+}
+
+.payout-row.jackpot {
+    grid-column: 1 / -1;
+    background: rgba(220, 20, 60, 0.3);
+    color: #FFD700;
+    font-weight: bold;
+    font-size: 14px;
+}
